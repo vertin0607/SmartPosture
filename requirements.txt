@@ -1,0 +1,17 @@
+# SmartPosture 依赖
+# 目标解释器：Python 3.10 或 3.11
+#
+# 版本约束说明：
+# - NumPy 限制在 1.x，避开部分 MediaPipe 预编译包与 NumPy 2 的 ABI 不兼容。
+# - mediapipe 0.10.31 提供 Python 3.10/3.11 的 Windows 包，且不声明 opencv-contrib-python。
+# - 只安装 opencv-python，不安装 opencv-contrib-python，避免两套 cv2 同时存在。
+# - opencv-python 4.10.0.84 可与 NumPy 1.x 搭配使用。
+# - matplotlib 3.11 起要求 Python >= 3.11，因此这里限制在 3.10 可用的版本。
+
+numpy>=1.26.4,<2
+opencv-python==4.10.0.84
+mediapipe==0.10.31
+# 6.12 起会额外安装 WebEngine 和 PDF，本项目不使用，且安装包很大。
+PySide6>=6.6.0,<6.12
+matplotlib>=3.8.4,<3.11
+pytest>=8.2.0,<10
